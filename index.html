@@ -44,15 +44,24 @@ footer{background:var(--ink);color:#fff;padding:38px 7%;display:flex;justify-con
 <footer><div><a class="logo footer-logo" href="#inicio" aria-label="Volver al inicio"><img src="./icon.svg" alt="Estilook - Tu mejor estilo"></a><p>Tu mejor estilo · Moda de segunda mano</p></div><div><p>Instagram: <a href="https://www.instagram.com/estilooktienda/" target="_blank" rel="noopener">@estilooktienda</a><br>Moneda: Pesos chilenos (CLP)<br>WhatsApp: <a href="https://wa.me/56973611743" target="_blank" rel="noopener">+56 9 7361 1743</a></p></div><p>© 2026 Estilook</p></footer>
 <div class="product-modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalProductName"><div class="product-modal-card"><button class="modal-close" id="closeProductModal" aria-label="Cerrar">×</button><img id="modalProductImage" src="" alt=""><div class="product-modal-info"><div class="eyebrow">Detalle de la prenda</div><h2 id="modalProductName"></h2><p id="modalProductDescription"></p><div class="price" id="modalProductPrice"></div><button class="button" id="buyProduct" type="button">Comprar</button></div></div></div><div class="cart-backdrop" id="cartBackdrop"></div><aside class="cart" id="cartPanel" aria-label="Mi bolsa" aria-hidden="true"><div class="cart-head"><h2>Mi bolsa</h2><button class="close" id="closeCart" aria-label="Cerrar bolsa">×</button></div><div class="cart-items" id="cartItems"><p class="cart-note">Tu bolsa está vacía por ahora.</p></div><div class="cart-total"><div>Total: <strong id="cartTotal">$0</strong></div><div class="payment-info"><strong>Transferencia · CuentaRUT BancoEstado</strong><p class="cart-note">Titular: Hilda Cossio<br>RUT: 15.297.413-2<br>Envía el comprobante por WhatsApp para confirmar tu pedido.</p></div><button class="checkout" id="checkout" disabled>Realizar pedido por WhatsApp</button></div></aside>
 <script>
-/* Fotografías subidas por Estilook; datos de prendas por confirmar. */
 const products = [{"name":"Prenda 1","image":"./281b2ec7-2f37-499b-ac29-1d6d1716f131.jpeg","description":"Conoce los detalles de esta prenda","size":"","price":4990,"category":"Novedades"},{"name":"Prenda 2","image":"./3b699e54-50bd-4ba0-9dba-0c3fecf71f66.jpeg","description":"Consulta talla y precio por WhatsApp","size":"","price":4990,"category":"Novedades"},{"name":"Prenda 3","image":"./6a5c1c40-6a57-4018-9f6c-68bf8674b247.jpeg","description":"Consulta talla y precio por WhatsApp","size":"","price":4990,"category":"Novedades"},{"name":"Prenda 4","image":"./8eb11f16-0efe-44f4-b319-06e7e207d80a.jpeg","description":"Consulta talla y precio por WhatsApp","size":"","price":4990,"category":"Novedades"},{"name":"Prenda 5","image":"./ca4034b2-f496-472d-a2a9-209248ef1875.jpeg","description":"Consulta talla y precio por WhatsApp","size":"","price":4990,"category":"Novedades"}];
-const cart = [];\nlet selectedProduct = null;
+const cart = [];
+let selectedProduct = null;
 const money = n => new Intl.NumberFormat('es-CL',{style:'currency',currency:'CLP',maximumFractionDigits:0}).format(n);
 const grid=document.getElementById('products'), empty=document.getElementById('emptyCatalog'), search=document.getElementById('searchProducts');
 const categories=['Todas','Blusas','Lino','Mezclilla','Pantalones','Vestidos','Chaquetas','Faldas','Novedades','Otros'];
 let activeCategory='Todas';
 const categoryFilters=document.getElementById('categoryFilters');
-function renderCategoryFilters(){categoryFilters.innerHTML='';categories.forEach(category=>{const button=document.createElement('button');button.type='button';button.className='category-filter'+(activeCategory===category?' active':'');button.textContent=category;button.setAttribute('aria-pressed',String(activeCategory===category));button.onclick=()=>{activeCategory=category;renderCategoryFilters();renderProducts();};categoryFilters.append(button);});}
+function renderCategoryFilters(){
+ categoryFilters.innerHTML='';
+ categories.forEach(category=>{
+  const button=document.createElement('button');button.type='button';
+  button.className='category-filter'+(activeCategory===category?' active':'');
+  button.textContent=category;button.setAttribute('aria-pressed',String(activeCategory===category));
+  button.onclick=()=>{activeCategory=category;renderCategoryFilters();renderProducts();};
+  categoryFilters.append(button);
+ });
+}
 function renderProducts(){
  const term=search.value.trim().toLowerCase();
  const visible=products.filter(p=>(activeCategory==='Todas'||p.category===activeCategory)&&(p.name+' '+p.description+' '+p.size+' '+p.category).toLowerCase().includes(term));
@@ -63,78 +72,68 @@ function renderProducts(){
   const details=document.createElement('div');details.className='details';
   const h=document.createElement('h3');h.textContent=p.name;
   const d=document.createElement('p');d.textContent=(p.size?'Talla '+p.size+' · ':'')+p.description;
-  const price=document.createElement('div');price.className='price';price.setAttribute('aria-label','Precio');price.textContent=p.price==null?'Consultar precio':'
+  const price=document.createElement('div');price.className='price';price.textContent=money(p.price);
   const add=document.createElement('button');add.className='add';add.textContent='Ver producto';add.onclick=()=>showProduct(p);
   details.append(h,d,price,add);card.append(img,details);grid.append(card);
  });
  empty.style.display=visible.length?'none':'block';
- if(products.length && !visible.length) empty.querySelector('h3').textContent='No encontramos prendas con esa búsqueda';
+ if(products.length&&!visible.length)empty.querySelector('h3').textContent='No encontramos prendas con esa búsqueda';
 }
-function showProduct(p){selectedProduct=p;document.getElementById('modalProductImage').src=p.image;document.getElementById('modalProductImage').alt=p.name;document.getElementById('modalProductName').textContent=p.name;document.getElementById('modalProductDescription').textContent=(p.size?'Talla '+p.size+'. ':'')+p.description;document.getElementById('modalProductPrice').textContent=p.price==null?'Precio por confirmar':money(p.price);document.getElementById('productModal').classList.add('open');}
-function closeProduct(){document.getElementById('productModal').classList.remove('open');}\ndocument.getElementById('buyProduct').onclick=()=>{if(!selectedProduct)return;cart.push(selectedProduct);renderCart();closeProduct();toggleCart(true);};
-document.getElementById('closeProductModal').onclick=closeProduct;document.getElementById('productModal').onclick=e=>{if(e.target.id==='productModal')closeProduct();};
+function showProduct(p){
+ selectedProduct=p;document.getElementById('modalProductImage').src=p.image;
+ document.getElementById('modalProductImage').alt=p.name;
+ document.getElementById('modalProductName').textContent=p.name;
+ document.getElementById('modalProductDescription').textContent=(p.size?'Talla '+p.size+'. ':'')+p.description;
+ document.getElementById('modalProductPrice').textContent=money(p.price);
+ document.getElementById('productModal').classList.add('open');
+}
+function closeProduct(){document.getElementById('productModal').classList.remove('open');}
+document.getElementById('buyProduct').onclick=()=>{if(!selectedProduct)return;cart.push(selectedProduct);renderCart();closeProduct();toggleCart(true);};
+document.getElementById('closeProductModal').onclick=closeProduct;
+document.getElementById('productModal').onclick=e=>{if(e.target.id==='productModal')closeProduct();};
 function renderCart(){
  document.getElementById('cartCount').textContent=cart.length;
  const items=document.getElementById('cartItems');items.innerHTML='';
- if(!cart.length){items.innerHTML='<p class="cart-note">Tu bolsa está vacía por ahora.</p>';}
- cart.forEach((p,i)=>{const row=document.createElement('div');row.className='cart-row';const name=document.createElement('span');name.textContent=p.name;const price=document.createElement('strong');price.textContent=p.price==null?'Precio por confirmar':money(p.price);const remove=document.createElement('button');remove.textContent='Quitar';remove.className='close';remove.style.fontSize='12px';remove.onclick=()=>{cart.splice(i,1);renderCart();};row.append(name,price,remove);items.append(row);});
+ if(!cart.length)items.innerHTML='<p class="cart-note">Tu bolsa está vacía por ahora.</p>';
+ cart.forEach((p,i)=>{
+  const row=document.createElement('div');row.className='cart-row';
+  const name=document.createElement('span');name.textContent=p.name;
+  const price=document.createElement('strong');price.textContent=money(p.price);
+  const remove=document.createElement('button');remove.textContent='Quitar';remove.className='close';remove.style.fontSize='12px';
+  remove.onclick=()=>{cart.splice(i,1);renderCart();};row.append(name,price,remove);items.append(row);
+ });
  document.getElementById('cartTotal').textContent=money(cart.reduce((sum,p)=>sum+p.price,0));
  document.getElementById('checkout').disabled=!cart.length;
 }
-function toggleCart(open){document.getElementById('cartPanel').classList.toggle('open',open);document.getElementById('cartBackdrop').classList.toggle('open',open);document.getElementById('cartPanel').setAttribute('aria-hidden',String(!open));}
-document.getElementById('openCart').onclick=()=>toggleCart(true);document.getElementById('closeCart').onclick=()=>toggleCart(false);document.getElementById('cartBackdrop').onclick=()=>toggleCart(false);search.addEventListener('input',renderProducts);
-renderCategoryFilters();
-document.getElementById("checkout").onclick=()=>{if(!cart.length)return;const lines=cart.map(p=>"- "+p.name+" ("+money(p.price)+")").join("\n");const total=money(cart.reduce((sum,p)=>sum+p.price,0));const msg="Hola Estilook, quiero realizar este pedido:\n"+lines+"\nTotal: "+total+"\n\nRealizaré transferencia a CuentaRUT BancoEstado:\nTitular: Hilda Cossio\nRUT: 15.297.413-2\nPor favor, indíquenme cómo continuar.";window.open("https://wa.me/56973611743?text="+encodeURIComponent(msg),"_blank","noopener");};
-renderProducts();renderCart();
-
-/* Revisa cambios en el catálogo cada 20 segundos y actualiza solo si hay cambios. */
-const catalogSnapshot = JSON.stringify(products);
+function toggleCart(open){
+ document.getElementById('cartPanel').classList.toggle('open',open);
+ document.getElementById('cartBackdrop').classList.toggle('open',open);
+ document.getElementById('cartPanel').setAttribute('aria-hidden',String(!open));
+}
+document.getElementById('openCart').onclick=()=>toggleCart(true);
+document.getElementById('closeCart').onclick=()=>toggleCart(false);
+document.getElementById('cartBackdrop').onclick=()=>toggleCart(false);
+search.addEventListener('input',renderProducts);
+document.getElementById('checkout').onclick=()=>{
+ if(!cart.length)return;
+ const lines=cart.map(p=>'- '+p.name+' ('+money(p.price)+')').join('\n');
+ const total=money(cart.reduce((sum,p)=>sum+p.price,0));
+ const msg='Hola Estilook, quiero realizar este pedido:\n'+lines+'\nTotal: '+total+'\n\nRealizaré transferencia a CuentaRUT BancoEstado:\nTitular: Hilda Cossio\nRUT: 15.297.413-2\nPor favor, indíquenme cómo continuar.';
+ window.open('https://wa.me/56973611743?text='+encodeURIComponent(msg),'_blank','noopener');
+};
+renderCategoryFilters();renderProducts();renderCart();
+const catalogSnapshot=JSON.stringify(products);
 setInterval(async()=>{
-  try{
-    const response=await fetch('./index.html?catalog_check='+Date.now(),{cache:'no-store'});
-    if(!response.ok)return;
-    const html=await response.text();
-    const match=html.match(/const products = (\\[[\\s\\S]*?\\]);/);
-    if(match && match[1]!==catalogSnapshot) location.reload();
-  }catch(error){}
+ try{
+  const response=await fetch('./index.html?catalog_check='+Date.now(),{cache:'no-store'});
+  if(!response.ok)return;
+  const html=await response.text();
+  const marker='const products = ';
+  const a=html.indexOf(marker);
+  const b=html.indexOf('];',a)+1;
+  if(a>=0&&b>a&&html.slice(a+marker.length,b)!==catalogSnapshot)location.reload();
+ }catch(error){}
 },20000);
 </script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(reg=>reg.update()).catch(()=>{}));}</script>
-</body></html>+Number(p.price).toLocaleString('es-CL');
-  const add=document.createElement('button');add.className='add';add.textContent='Ver producto';add.onclick=()=>showProduct(p);
-  details.append(h,d,price,add);card.append(img,details);grid.append(card);
- });
- empty.style.display=visible.length?'none':'block';
- if(products.length && !visible.length) empty.querySelector('h3').textContent='No encontramos prendas con esa búsqueda';
-}
-function showProduct(p){selectedProduct=p;document.getElementById('modalProductImage').src=p.image;document.getElementById('modalProductImage').alt=p.name;document.getElementById('modalProductName').textContent=p.name;document.getElementById('modalProductDescription').textContent=(p.size?'Talla '+p.size+'. ':'')+p.description;document.getElementById('modalProductPrice').textContent=p.price==null?'Precio por confirmar':money(p.price);document.getElementById('productModal').classList.add('open');}
-function closeProduct(){document.getElementById('productModal').classList.remove('open');}\ndocument.getElementById('buyProduct').onclick=()=>{if(!selectedProduct)return;cart.push(selectedProduct);renderCart();closeProduct();toggleCart(true);};
-document.getElementById('closeProductModal').onclick=closeProduct;document.getElementById('productModal').onclick=e=>{if(e.target.id==='productModal')closeProduct();};
-function renderCart(){
- document.getElementById('cartCount').textContent=cart.length;
- const items=document.getElementById('cartItems');items.innerHTML='';
- if(!cart.length){items.innerHTML='<p class="cart-note">Tu bolsa está vacía por ahora.</p>';}
- cart.forEach((p,i)=>{const row=document.createElement('div');row.className='cart-row';const name=document.createElement('span');name.textContent=p.name;const price=document.createElement('strong');price.textContent=p.price==null?'Precio por confirmar':money(p.price);const remove=document.createElement('button');remove.textContent='Quitar';remove.className='close';remove.style.fontSize='12px';remove.onclick=()=>{cart.splice(i,1);renderCart();};row.append(name,price,remove);items.append(row);});
- document.getElementById('cartTotal').textContent=money(cart.reduce((sum,p)=>sum+p.price,0));
- document.getElementById('checkout').disabled=!cart.length;
-}
-function toggleCart(open){document.getElementById('cartPanel').classList.toggle('open',open);document.getElementById('cartBackdrop').classList.toggle('open',open);document.getElementById('cartPanel').setAttribute('aria-hidden',String(!open));}
-document.getElementById('openCart').onclick=()=>toggleCart(true);document.getElementById('closeCart').onclick=()=>toggleCart(false);document.getElementById('cartBackdrop').onclick=()=>toggleCart(false);search.addEventListener('input',renderProducts);
-renderCategoryFilters();
-document.getElementById("checkout").onclick=()=>{if(!cart.length)return;const lines=cart.map(p=>"- "+p.name+" ("+money(p.price)+")").join("\n");const total=money(cart.reduce((sum,p)=>sum+p.price,0));const msg="Hola Estilook, quiero realizar este pedido:\n"+lines+"\nTotal: "+total+"\n\nRealizaré transferencia a CuentaRUT BancoEstado:\nTitular: Hilda Cossio\nRUT: 15.297.413-2\nPor favor, indíquenme cómo continuar.";window.open("https://wa.me/56973611743?text="+encodeURIComponent(msg),"_blank","noopener");};
-renderProducts();renderCart();
-
-/* Comprueba cambios en el catálogo cada 20 segundos. */
-const catalogSnapshot = JSON.stringify(products);
-setInterval(async () => {
-  try {
-    const response = await fetch('./index.html?catalog_check=' + Date.now(), {cache:'no-store'});
-    if (!response.ok) return;
-    const html = await response.text();
-    const match = html.match(/const products = (\[[\s\S]*?\]);/);
-    if (match && match[1] !== catalogSnapshot) location.reload();
-  } catch (error) {}
-}, 20000);
-</script>
-<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
 </body></html>

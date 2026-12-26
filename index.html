@@ -123,6 +123,18 @@ document.getElementById('openCart').onclick=()=>toggleCart(true);document.getEle
 renderCategoryFilters();
 document.getElementById("checkout").onclick=()=>{if(!cart.length)return;const lines=cart.map(p=>"- "+p.name+" ("+money(p.price)+")").join("\n");const total=money(cart.reduce((sum,p)=>sum+p.price,0));const msg="Hola Estilook, quiero realizar este pedido:\n"+lines+"\nTotal: "+total+"\n\nRealizaré transferencia a CuentaRUT BancoEstado:\nTitular: Hilda Cossio\nRUT: 15.297.413-2\nPor favor, indíquenme cómo continuar.";window.open("https://wa.me/56973611743?text="+encodeURIComponent(msg),"_blank","noopener");};
 renderProducts();renderCart();
+
+/* Comprueba cambios en el catálogo cada 20 segundos. */
+const catalogSnapshot = JSON.stringify(products);
+setInterval(async () => {
+  try {
+    const response = await fetch('./index.html?catalog_check=' + Date.now(), {cache:'no-store'});
+    if (!response.ok) return;
+    const html = await response.text();
+    const match = html.match(/const products = (\[[\s\S]*?\]);/);
+    if (match && match[1] !== catalogSnapshot) location.reload();
+  } catch (error) {}
+}, 20000);
 </script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
 </body></html>

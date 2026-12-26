@@ -1,20 +1,20 @@
-{
-  "id": "/Estilook/",
-  "name": "Estilook - Tu mejor estilo",
-  "short_name": "Estilook",
-  "description": "Tienda de ropa de segunda mano",
-  "lang": "es-CL",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "background_color": "#fffaf7",
-  "theme_color": "#c91868",
-  "icons": [
-    {
-      "src": "./icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    }
-  ]
+
+<div class="logo-estilook">
+  <img src="./icon.svg" alt="Estilook - Tu mejor estilo">
+</div>
+
+<style>
+.logo-estilook {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
 }
+
+.logo-estilook img {
+  width: 180px;
+  height: 180px;
+  object-fit: contain;
+  display: block;
+}
+</style>

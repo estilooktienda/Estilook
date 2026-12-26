@@ -43,8 +43,8 @@ footer{background:var(--ink);color:#fff;padding:38px 7%;display:flex;justify-con
 <footer><div><a class="logo footer-logo" href="#inicio" aria-label="Volver al inicio"><img src="./icon.svg" alt="Estilook - Tu mejor estilo"></a><p>Tu mejor estilo · Moda de segunda mano</p></div><div><p>Instagram: <a href="https://www.instagram.com/estilooktienda/" target="_blank" rel="noopener">@estilooktienda</a><br>Moneda: Pesos chilenos (CLP)<br>WhatsApp: <a href="https://wa.me/56973611743" target="_blank" rel="noopener">+56 9 7361 1743</a></p></div><p>© 2026 Estilook</p></footer>
 <div class="cart-backdrop" id="cartBackdrop"></div><aside class="cart" id="cartPanel" aria-label="Mi bolsa" aria-hidden="true"><div class="cart-head"><h2>Mi bolsa</h2><button class="close" id="closeCart" aria-label="Cerrar bolsa">×</button></div><div class="cart-items" id="cartItems"><p class="cart-note">Tu bolsa está vacía por ahora.</p></div><div class="cart-total"><div>Total: <strong id="cartTotal">$0</strong></div><div class="payment-info"><strong>Transferencia · CuentaRUT BancoEstado</strong><p class="cart-note">Titular: Hilda Cossio<br>RUT: 15.297.413-2<br>Envía el comprobante por WhatsApp para confirmar tu pedido.</p></div><button class="checkout" id="checkout" disabled>Realizar pedido por WhatsApp</button></div></aside>
 <script>
-/* Agregaremos aquí las prendas reales de Estilook con sus fotos, tallas y precios. */
-const products = [];
+/* Fotografías subidas por Estilook; datos de prendas por confirmar. */
+const products = [{"name":"Prenda 1","image":"./281b2ec7-2f37-499b-ac29-1d6d1716f131.jpeg","description":"Consulta talla y precio por WhatsApp","size":"","price":null},{"name":"Prenda 2","image":"./3b699e54-50bd-4ba0-9dba-0c3fecf71f66.jpeg","description":"Consulta talla y precio por WhatsApp","size":"","price":null},{"name":"Prenda 3","image":"./6a5c1c40-6a57-4018-9f6c-68bf8674b247.jpeg","description":"Consulta talla y precio por WhatsApp","size":"","price":null},{"name":"Prenda 4","image":"./8eb11f16-0efe-44f4-b319-06e7e207d80a.jpeg","description":"Consulta talla y precio por WhatsApp","size":"","price":null},{"name":"Prenda 5","image":"./ca4034b2-f496-472d-a2a9-209248ef1875.jpeg","description":"Consulta talla y precio por WhatsApp","size":"","price":null}];
 const cart = [];
 const money = n => new Intl.NumberFormat('es-CL',{style:'currency',currency:'CLP',maximumFractionDigits:0}).format(n);
 const grid=document.getElementById('products'), empty=document.getElementById('emptyCatalog'), search=document.getElementById('searchProducts');
@@ -58,8 +58,8 @@ function renderProducts(){
   const details=document.createElement('div');details.className='details';
   const h=document.createElement('h3');h.textContent=p.name;
   const d=document.createElement('p');d.textContent=(p.size?'Talla '+p.size+' · ':'')+p.description;
-  const price=document.createElement('div');price.className='price';price.textContent=money(p.price);
-  const add=document.createElement('button');add.className='add';add.textContent='Agregar a mi bolsa';add.onclick=()=>{cart.push(p);renderCart();};
+  const price=document.createElement('div');price.className='price';price.textContent=p.price==null?'Consultar precio':money(p.price);
+  const add=document.createElement('button');add.className='add';add.textContent=p.price==null?'Consultar por WhatsApp':'Agregar a mi bolsa';add.onclick=()=>{if(p.price==null){const msg='Hola Estilook, quisiera consultar por '+p.name+'. ¿Me indican la talla y el precio?';window.open('https://wa.me/56973611743?text='+encodeURIComponent(msg),'_blank','noopener');}else{cart.push(p);renderCart();}};
   details.append(h,d,price,add);card.append(img,details);grid.append(card);
  });
  empty.style.display=visible.length?'none':'block';

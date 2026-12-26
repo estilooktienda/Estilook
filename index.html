@@ -99,7 +99,7 @@ setInterval(async()=>{
   }catch(error){}
 },20000);
 </script>
-<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(reg=>reg.update()).catch(()=>{}));}</script>
 </body></html>+Number(p.price).toLocaleString('es-CL');
   const add=document.createElement('button');add.className='add';add.textContent='Ver producto';add.onclick=()=>showProduct(p);
   details.append(h,d,price,add);card.append(img,details);grid.append(card);

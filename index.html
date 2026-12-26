@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#c91868">
+<meta name="theme-color" content="#c91868">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-status-bar-style" content="default">\n<meta name="apple-mobile-web-app-title" content="Estilook">\n<link rel="apple-touch-icon" href="./icon.svg">\n<link rel="icon" href="./icon.svg" type="image/svg+xml">\n<link rel="manifest" href="./manifest.webmanifest">
 <meta name="description" content="Estilook: ropa de segunda mano seleccionada. Tu mejor estilo.">
 <title>Estilook | Tu mejor estilo</title>
 <style>
@@ -71,4 +71,4 @@ function toggleCart(open){document.getElementById('cartPanel').classList.toggle(
 document.getElementById('openCart').onclick=()=>toggleCart(true);document.getElementById('closeCart').onclick=()=>toggleCart(false);document.getElementById('cartBackdrop').onclick=()=>toggleCart(false);search.addEventListener('input',renderProducts);
 renderProducts();renderCart();
 </script>
-</body></html>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>\n</body></html>

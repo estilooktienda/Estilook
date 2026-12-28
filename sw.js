@@ -1,4 +1,4 @@
-const CACHE='estilook-v11';
+const CACHE='estilook-v12';
 const CORE=['./','./index.html','./manifest.webmanifest','./logo-estilook-original.png','./estilook-apple-touch-icon-180.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));

@@ -11,9 +11,9 @@
   "theme_color": "#c91868",
   "icons": [
     {
-      "src": "./icon.svg",
+      "src": "./logo-estilook-original.webp",
       "sizes": "any",
-      "type": "image/svg+xml",
+      "type": "image/webp",
       "purpose": "any"
     }
   ]

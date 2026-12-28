@@ -7,13 +7,13 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#fffaf7",
-  "theme_color": "#c91868",
+  "background_color": "#e51eaa",
+  "theme_color": "#e51eaa",
   "icons": [
     {
-      "src": "./logo-estilook-original.webp",
-      "sizes": "any",
-      "type": "image/webp",
+      "src": "./logo-estilook-original.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any"
     }
   ]

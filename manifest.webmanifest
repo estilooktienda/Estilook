@@ -11,8 +11,8 @@
   "theme_color": "#e51eaa",
   "icons": [
     {
-      "src": "./logo-estilook-original.png?rev=estilook-clean-1",
-      "sizes": "320x320",
+      "src": "./logo-estilook-original.png?rev=11",
+      "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     }
